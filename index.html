@@ -1,56 +1,27 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مختبر تصنيف الحيوانات</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f2f6fb;color:#203047;font-family:Tahoma,Arial,sans-serif}
-header{background:linear-gradient(120deg,#142b4a,#2874ad);color:white;text-align:center;padding:25px 12px}
-main{max-width:1050px;margin:auto;padding:16px}.panel{background:white;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 4px 16px #142b4a12}
-h1{margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
-.animal{border:2px solid #dce6ef;background:white;border-radius:13px;padding:0;overflow:hidden;text-align:right;cursor:pointer;color:#203047;font:inherit}
-.animal.selected{border-color:#2373b5;box-shadow:0 0 0 3px #2373b522}.photo{height:120px;background:#e6f1f7;position:relative;display:grid;place-items:center}
-.photo img{width:100%;height:100%;object-fit:cover}.emoji{position:absolute;font-size:55px;text-shadow:0 2px 5px white}
-.info{padding:10px}.info small{color:#63758a}
-button.action{background:#236ba5;color:white;border:0;border-radius:10px;padding:11px 16px;font:bold 15px Tahoma;cursor:pointer;margin:5px}
-button.alt{background:#e7eff7;color:#173b5c}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:15px}.screen{height:270px;border-radius:14px;background:radial-gradient(#1b536b,#071522);color:#d7f8ff;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:15px}
-.screen.active{background:radial-gradient(#28677a,#071522)}.screen .big{font-size:80px;opacity:.5}
-.bones{display:none;position:absolute;width:85%;height:80%}.active .bones{display:block}.bones path,.bones circle{fill:none;stroke:#baf3ff;stroke-width:3;filter:drop-shadow(0 0 4px #7ceaff)}
-.options{display:flex;gap:8px;flex-wrap:wrap}.options button{flex:1;min-width:110px}
-.feedback{background:#edf3f8;border-radius:10px;padding:12px;min-height:48px;line-height:1.7}.score{font-weight:bold;color:#174c77}
-.note{font-size:13px;color:#617286;line-height:1.7}
-@media(max-width:650px){.layout{grid-template-columns:1fr}}
-</style></head>
-<body>
-<header><h1>🔬 مختبر تصنيف الحيوانات</h1><p>اختر حيوانًا وافحص تركيبه ثم اكتشف: فقاري أم لافقاري؟</p></header>
-<main>
-<section class="panel"><div class="score">⭐ النقاط: <span id="score">0</span>　 |　 عدد الفحوصات: <span id="scans">0</span></div></section>
-<section class="panel"><h2>1. اختر حيوانًا</h2><div class="grid" id="animals"></div></section>
-<section class="panel layout">
-<div><h2>2. جهاز الأشعة السينية الافتراضي</h2><div class="screen" id="screen"><div><div class="big" id="big">🐾</div><strong id="screenTitle">اختر حيوانًا للبدء</strong><p id="screenHint">ثم اضغط تشغيل الأشعة</p></div>
-<svg class="bones" viewBox="0 0 300 230"><circle cx="150" cy="35" r="20"/><path d="M150 55V178M150 70L100 95 75 125M150 70L200 95 225 125M150 178L115 210M150 178L185 210M120 85Q90 110 120 145M180 85Q210 110 180 145M120 145Q150 165 180 145"/></svg></div>
-<button class="action" onclick="scan()">تشغيل الأشعة السينية</button><button class="action alt" onclick="resetLab()">إعادة ضبط</button><p class="note">الأشعة هنا رسم توضيحي تعليمي وليست صورة طبية حقيقية.</p></div>
-<div><h2>3. استنتج وصنّف</h2><p id="evidence">ستظهر هنا ملاحظاتك بعد الفحص.</p><h3>هل الحيوان فقاري أم لافقاري؟</h3><div class="options"><button class="action" onclick="answer('v')">فقاري</button><button class="action" onclick="answer('i')">لافقاري</button></div><div class="feedback" id="feedback">اختر حيوانًا ثم افحصه قبل الإجابة.</div></div>
-</section>
-<section class="panel"><h3>تذكّر</h3><p>الفقاريات تمتلك عمودًا فقريًا. اللافقاريات لا تمتلك عمودًا فقريًا، وقد تمتلك تراكيب داعمة أخرى؛ مثل الهيكل الخارجي للحشرات والصفائح الكلسية في نجمة البحر.</p></section>
-</main>
-<script>
-const data=[
-['البقرة','🐄','v','تمتلك هيكلًا عظميًا داخليًا وعمودًا فقريًا.','https://commons.wikimedia.org/wiki/Special:FilePath/Cow%20simple.svg'],
-['الكلب','🐕','v','يمتلك هيكلًا عظميًا داخليًا وعمودًا فقريًا.','https://commons.wikimedia.org/wiki/Special:FilePath/Dog.jpg'],
-['الأفعى','🐍','v','تمتلك الأفعى عمودًا فقريًا طويلًا رغم عدم امتلاكها أطرافًا.','https://commons.wikimedia.org/wiki/Special:FilePath/Grass%20snake%20(Natrix%20natrix).jpg'],
-['الضفدع','🐸','v','يمتلك الضفدع هيكلًا عظميًا داخليًا وعمودًا فقريًا.','https://commons.wikimedia.org/wiki/Special:FilePath/European%20green%20frog.jpg'],
-['الدودة','🪱','i','لا تمتلك الدودة عمودًا فقريًا؛ وتساعدها العضلات وسائل الجسم على الحركة والدعم.','https://commons.wikimedia.org/wiki/Special:FilePath/Lumbricus%20terrestris.jpg'],
-['الأخطبوط','🐙','i','لا يمتلك الأخطبوط عمودًا فقريًا، وجسمه لين وله منقار صلب.','https://commons.wikimedia.org/wiki/Special:FilePath/Octopus%20vulgaris.jpg'],
-['الفراشة','🦋','i','لا تمتلك الفراشة عمودًا فقريًا، ولها هيكل خارجي يحمي جسمها.','https://commons.wikimedia.org/wiki/Special:FilePath/Monarch%20Butterfly%20Danaus%20plexippus.jpg'],
-['نجمة البحر','⭐','i','لا تمتلك نجمة البحر عمودًا فقريًا، ولها صفائح كلسية صغيرة تحت الجلد.','https://commons.wikimedia.org/wiki/Special:FilePath/Asterias%20rubens.jpg']
-];
-let chosen=null,done=false,score=0,scans=0,answered=new Set();
-const root=document.getElementById('animals');
-data.forEach((a,n)=>{let b=document.createElement('button');b.className='animal';b.innerHTML='<div class="photo"><img loading="lazy" src="'+a[4]+'" alt="'+a[0]+'" onerror="this.style.display=\\'none\\'"><span class="emoji">'+a[1]+'</span></div><div class="info"><strong>'+a[0]+'</strong><br><small>اضغط لاختيار الحيوان</small></div>';b.onclick=()=>{chosen=n;done=false;document.querySelectorAll('.animal').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('screen').classList.remove('active');document.getElementById('big').textContent=a[1];document.getElementById('screenTitle').textContent=a[0];document.getElementById('screenHint').textContent='جاهز للفحص';document.getElementById('evidence').textContent='اضغط تشغيل الأشعة لعرض الدليل.';document.getElementById('feedback').textContent='افحص الحيوان ثم اختر تصنيفه.'};root.appendChild(b)});
-function scan(){if(chosen===null){msg('اختر حيوانًا أولًا.');return}done=true;scans++;document.getElementById('scans').textContent=scans;document.getElementById('screen').classList.add('active');document.getElementById('screenHint').textContent=data[chosen][2]==='v'?'ظهر تمثيل الهيكل العظمي':'لا يظهر عمود فقري في هذا الحيوان';document.getElementById('evidence').textContent=data[chosen][3];msg('استخدم الدليل للإجابة: هل يوجد عمود فقري؟')}
-function answer(x){if(chosen===null){msg('اختر حيوانًا أولًا.');return}if(!done){msg('شغّل الأشعة أولًا واجمع الدليل.');return}if(answered.has(chosen)){msg('أجبت عن هذا الحيوان من قبل. اختر حيوانًا آخر.');return}if(x===data[chosen][2]){score+=10;answered.add(chosen);document.getElementById('score').textContent=score;msg('✅ إجابة صحيحة! '+data[chosen][0]+' '+(x==='v'?'من الفقاريات لأنه يمتلك عمودًا فقريًا.':'من اللافقاريات لأنه لا يمتلك عمودًا فقريًا.')+' حصلت على 10 نقاط.')}else msg('حاول مرة أخرى، وفكّر في وجود العمود الفقري.')}
-function msg(t){document.getElementById('feedback').textContent=t}
-function resetLab(){chosen=null;done=false;document.querySelectorAll('.animal').forEach(x=>x.classList.remove('selected'));document.getElementById('screen').classList.remove('active');document.getElementById('big').textContent='🐾';document.getElementById('screenTitle').textContent='اختر حيوانًا للبدء';document.getElementById('screenHint').textContent='ثم اضغط تشغيل الأشعة';document.getElementById('evidence').textContent='ستظهر هنا ملاحظاتك بعد الفحص.';msg('اختر حيوانًا ثم افحصه قبل الإجابة.')}
-</script></body></html>
+
+data.forEach((a,n)=>{
+  let b=document.createElement('button');
+  b.className='animal';
+  b.innerHTML=
+    '<div class="photo">'+
+    '<img loading="lazy" src="'+a[4]+'" alt="'+a[0]+'">'+
+    '<span class="emoji">'+a[1]+'</span>'+
+    '</div>'+
+    '<div class="info"><strong>'+a[0]+'</strong><br>'+
+    '<small>اضغط لاختيار الحيوان</small></div>';
+
+  b.onclick=()=>{
+    chosen=n;
+    done=false;
+    document.querySelectorAll('.animal').forEach(x=>x.classList.remove('selected'));
+    b.classList.add('selected');
+    document.getElementById('screen').classList.remove('active');
+    document.getElementById('big').textContent=a[1];
+    document.getElementById('screenTitle').textContent=a[0];
+    document.getElementById('screenHint').textContent='جاهز للفحص';
+    document.getElementById('evidence').textContent='اضغط تشغيل الأشعة لعرض الدليل.';
+    document.getElementById('feedback').textContent='افحص الحيوان ثم اختر تصنيفه.';
+  };
+
+  root.appendChild(b);
+});
