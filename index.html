@@ -1,0 +1,126 @@
+!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبر تصنيف الحيوانات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#eef5fa;color:#20334a;text-align:center}
+header{background:#164e70;color:white;padding:22px 12px}
+h1{margin:5px;font-size:26px}
+header p{margin:8px}
+main{max-width:1000px;margin:auto;padding:18px}
+.instructions,.lab{background:white;padding:18px;border-radius:14px;margin-bottom:18px;line-height:1.9}
+.animals{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.animal{background:white;border:2px solid #d7e4ed;border-radius:14px;padding:12px;cursor:pointer;font-size:17px;color:#20334a}
+.animal.selected{border-color:#1687b5;background:#e0f5ff}
+.animal .emoji{font-size:48px;display:block}
+button{border:0;border-radius:10px;padding:12px 18px;margin:5px;cursor:pointer;font-size:16px;background:#147ca5;color:white}
+button.secondary{background:#52677a}
+.scan{min-height:190px;background:#101c2a;color:white;border-radius:14px;padding:15px;margin:12px auto;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.scan .big{font-size:75px}
+#anatomy{font-size:18px;line-height:2}
+#feedback{font-weight:bold;min-height:30px;margin:12px}
+.score{font-size:19px;font-weight:bold;color:#126b8b}
+@media(max-width:500px){h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><h1>🔬 مختبر تصنيف الحيوانات</h1><p>رحلة داخل أجسام الحيوانات – الصف الخامس</p></header>
+<main>
+<div class="instructions"><strong>مهمة العالم الصغير:</strong> اختر حيوانًا، ثم شغّل الفحص التشريحي التوضيحي، واكتشف هل يمتلك عمودًا فقريًا أم لا. بعد ذلك صنّفه في المجموعة الصحيحة.</div>
+<h2>🐾 اختر حيوانًا للفحص</h2>
+<div class="animals" id="animals"></div>
+<section class="lab">
+<h2 id="animalName">اختر حيوانًا من البطاقات</h2>
+<div class="scan"><div class="big" id="animalEmoji">🔍</div><div id="anatomy">ستظهر هنا نتيجة الفحص</div></div>
+<button onclick="scanAnimal()">🔬 تشغيل الفحص</button>
+<button class="secondary" onclick="normalView()">الصورة الطبيعية</button>
+<div id="question" style="display:none">
+<h3>هل هذا الحيوان فقاري أم لافقاري؟</h3>
+<button onclick="answer('فقاري')">فقاري</button>
+<button onclick="answer('لافقاري')">لافقاري</button>
+</div>
+<div id="feedback"></div>
+<div class="score">النقاط: <span id="score">0</span> / 8</div>
+<p>الحيوانات التي صنفتها: <span id="done">0</span> من 8</p>
+<button class="secondary" onclick="resetGame()">إعادة المحاولة</button>
+</section>
+</main>
+<script>
+const animals=[
+{name:"البقرة",emoji:"🐄",type:"فقاري",detail:"تمتلك هيكلًا عظميًا داخليًا وعمودًا فقريًا يدعم الجسم."},
+{name:"الكلب",emoji:"🐕",type:"فقاري",detail:"يمتلك جمجمة وعمودًا فقريًا وهيكلًا عظميًا داخليًا."},
+{name:"الأفعى",emoji:"🐍",type:"فقاري",detail:"تمتلك عمودًا فقريًا طويلًا مكوّنًا من فقرات عديدة."},
+{name:"الضفدع",emoji:"🐸",type:"فقاري",detail:"يمتلك هيكلًا عظميًا داخليًا وعمودًا فقريًا."},
+{name:"الدودة",emoji:"🪱",type:"لافقاري",detail:"جسمها لين، ولا تمتلك عمودًا فقريًا أو هيكلًا عظميًا داخليًا."},
+{name:"الأخطبوط",emoji:"🐙",type:"لافقاري",detail:"يمتلك جسمًا رخوًا وأعضاء داخلية، ولا يمتلك عمودًا فقريًا."},
+{name:"الفراشة",emoji:"🦋",type:"لافقاري",detail:"تمتلك هيكلًا خارجيًا صلبًا يحمي جسمها، ولا تمتلك عمودًا فقريًا."},
+{name:"نجمة البحر",emoji:"⭐",type:"لافقاري",detail:"تمتلك صفائح كلسية داخلية داعمة، لكنها لا تمتلك عمودًا فقريًا."}
+];
+let selected=null,score=0,completed=[];
+const animalsBox=document.getElementById("animals");
+animals.forEach((a,i)=>{
+ const b=document.createElement("button");
+ b.className="animal";
+ b.innerHTML='<span class="emoji">'+a.emoji+'</span>'+a.name;
+ b.onclick=()=>selectAnimal(i,b);
+ animalsBox.appendChild(b);
+});
+function selectAnimal(i,b){
+ selected=i;
+ document.querySelectorAll(".animal").forEach(x=>x.classList.remove("selected"));
+ b.classList.add("selected");
+ const a=animals[i];
+ document.getElementById("animalName").textContent=a.name;
+ document.getElementById("animalEmoji").textContent=a.emoji;
+ document.getElementById("anatomy").textContent="اضغط تشغيل الفحص لاكتشاف تركيب الجسم.";
+ document.getElementById("question").style.display="none";
+ document.getElementById("feedback").textContent="";
+}
+function scanAnimal(){
+ if(selected===null){alert("اختر حيوانًا أولًا");return;}
+ const a=animals[selected];
+ document.getElementById("animalName").textContent="نتيجة فحص: "+a.name;
+ document.getElementById("animalEmoji").textContent="🔬 "+a.emoji;
+ document.getElementById("anatomy").textContent=a.detail+" (وصف تشريحي توضيحي، وليس صورة أشعة حقيقية).";
+ document.getElementById("question").style.display="block";
+ document.getElementById("feedback").textContent="";
+}
+function normalView(){
+ if(selected===null)return;
+ const a=animals[selected];
+ document.getElementById("animalEmoji").textContent=a.emoji;
+ document.getElementById("anatomy").textContent="هذه الصورة الرمزية تمثل الحيوان في صورته الطبيعية.";
+ document.getElementById("question").style.display="none";
+ document.getElementById("feedback").textContent="";
+}
+function answer(choice){
+ if(selected===null)return;
+ const a=animals[selected],feedback=document.getElementById("feedback");
+ if(completed.includes(selected)){feedback.textContent="لقد صنفت هذا الحيوان سابقًا. اختر حيوانًا آخر.";return;}
+ if(choice===a.type){
+  score++;completed.push(selected);
+  feedback.textContent="أحسنت! إجابة صحيحة ⭐";feedback.style.color="green";
+  document.getElementById("score").textContent=score;
+  document.getElementById("done").textContent=completed.length;
+  if(completed.length===8)feedback.textContent="🎉 رائع! أكملت تصنيف الحيوانات الثمانية.";
+ }else{
+  feedback.textContent="حاول مرة أخرى. فكّر: هل يوجد عمود فقري؟";feedback.style.color="#bd4b35";
+ }
+}
+function resetGame(){
+ score=0;completed=[];selected=null;
+ document.getElementById("score").textContent="0";
+ document.getElementById("done").textContent="0";
+ document.getElementById("animalName").textContent="اختر حيوانًا من البطاقات";
+ document.getElementById("animalEmoji").textContent="🔍";
+ document.getElementById("anatomy").textContent="ستظهر هنا نتيجة الفحص";
+ document.getElementById("question").style.display="none";
+ document.getElementById("feedback").textContent="";
+ document.querySelectorAll(".animal").forEach(x=>x.classList.remove("selected"));
+}
+</script>
+</body>
+</html>
