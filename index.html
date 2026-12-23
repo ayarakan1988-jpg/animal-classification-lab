@@ -56,34 +56,36 @@ footer{text-align:center;color:#607582;padding:18px;font-size:13px}
 <script>
 const commons=(name)=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(name);
 const animals=[
-{n:"البقرة",type:"فقاري",photo:"Cow female black white.jpg",note:"البقرة من الثدييات الفقارية. يوضح المرجع هيكل البقرة العظمي، ويمكن ملاحظة العمود الفقري والقفص الصدري.",refs:[
-{file:"Bovine skeleton at MAV-USP.jpg",title:"الهيكل العظمي للبقر",credit:"Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva",url:"https://commons.wikimedia.org/wiki/File:Bovine_skeleton_at_MAV-USP.jpg"},
-{file:"Modelo didatico bovino correto alt.jpg",title:"نموذج تشريحي لأعضاء البقرة",credit:"Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva",url:"https://commons.wikimedia.org/wiki/File:Modelo_didatico_bovino_correto_alt.jpg"}]},
-{n:"الكلب",type:"فقاري",photo:"Golden Retriever.jpg",note:"الكلب من الثدييات الفقارية. يوضح المرجع عظام الكلب، ومنها العمود الفقري والجمجمة والأطراف.",refs:[
-{file:"Skeleton of a dog diagram.svg",title:"رسم الهيكل العظمي للكلب",credit:"Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/Category:SVG_mammal_anatomy"},
-{file:"Anatomy and physiology of animals main organs vertebrate body.jpg",title:"مخطط عام لأعضاء جسم فقاري",credit:"Ruth Lawson / Otago Polytechnic",url:"https://commons.wikimedia.org/wiki/File:Anatomy_and_physiology_of_animals_main_organs_vertebrate_body.jpg"}]},
-{n:"الأفعى",type:"فقاري",photo:"Python molurus bivittatus.jpg",note:"الأفعى من الزواحف الفقارية. يظهر في مرجع الهيكل صف طويل من الفقرات، كما يوضح مرجع آخر ترتيب بعض أعضائها الداخلية.",refs:[
-{file:"Snake skeleton.jpg",title:"هيكل عظمي حقيقي لأفعى",credit:"dbking / Wikimedia Commons (CC BY 2.0)",url:"https://commons.wikimedia.org/wiki/File:Snake_skeleton.jpg"},
-{file:"Snake-anatomy.svg",title:"مخطط الأعضاء الداخلية للأفعى",credit:"Uwe Gille / Wikimedia Commons (CC BY 2.5)",url:"https://commons.wikimedia.org/wiki/File:Snake-anatomy.svg"}]},
-{n:"الضفدع",type:"فقاري",photo:"European green frog (Rana esculenta).jpg",note:"الضفدع من البرمائيات الفقارية. يعرض المرجع أعضاءه الداخلية، ويعرض المرجع الثاني هيكله العظمي.",refs:[
-{file:"Frog anatomy tags.PNG",title:"نموذج تشريح الضفدع وأعضاؤه الداخلية",credit:"Jonathan McIntosh (CC BY 2.0)",url:"https://commons.wikimedia.org/wiki/File:Frog_anatomy_tags.PNG"},
-{file:"Cold-Blooded Vertebrates Part II Fig. 55.jpg",title:"رسم الهيكل العظمي للضفدع",credit:"Charles W. Gilmore / Smithsonian (Public Domain)",url:"https://commons.wikimedia.org/wiki/File:Cold-Blooded_Vertebrates_Part_II_Fig._55.jpg"}]},
-{n:"الدودة",type:"لافقاري",photo:"Earthworm.jpg",note:"دودة الأرض لا تمتلك عمودًا فقريًا ولا هيكلًا عظميًا داخليًا. يعرض المرجع نموذجًا تشريحيًا يوضح أجزاء الجسم وبعض الأعضاء الداخلية.",refs:[
-{file:"Earthworm Anatomy Model (50669634566).jpg",title:"نموذج تشريح دودة الأرض",credit:"YVC Biology Department (CC BY 2.0)",url:"https://commons.wikimedia.org/wiki/File:Earthworm_Anatomy_Model_(50669634566).jpg"}]},
-{n:"الأخطبوط",type:"لافقاري",photo:"Common octopus.jpg",note:"الأخطبوط من الرخويات رأسيات الأرجل. لا يمتلك عمودًا فقريًا أو هيكلًا عظميًا؛ ويعرض المرجع تراكيب جسمه وأعضاءه المعروفة.",refs:[
-{file:"Ornate octopus anatomy vintage poster.jpg",title:"لوحة تشريحية للأخطبوط",credit:"rawpixel.com (CC BY 2.0)",url:"https://commons.wikimedia.org/wiki/File:Ornate_octopus_anatomy_vintage_poster.jpg"},
-{file:"Octopus nervous system.png",title:"الجهاز العصبي للأخطبوط",credit:"Jean-Pierre Bellier (CC BY-SA)",url:"https://commons.wikimedia.org/wiki/File:Octopus_nervous_system.png"}]},
-{n:"الفراشة",type:"لافقاري",photo:"Papilio machaon.jpg",note:"الفراشة حشرة لا فقارية. لا تمتلك عمودًا فقريًا؛ جسمها محمي بهيكل خارجي، ويعرض المرجع أعضاءها الداخلية وأجزاء جسمها.",refs:[
-{file:"Internal morphology of Lepidoptera.svg",title:"التراكيب الداخلية للفراشات",credit:"Bugboy52.40 (CC BY-SA 3.0)",url:"https://commons.wikimedia.org/wiki/File:Internal_morphology_of_Lepidoptera.svg"},
-{file:"Butterfly-description.svg",title:"أجزاء جسم الفراشة",credit:"Rolf Krahl (Wikimedia Commons)",url:"https://commons.wikimedia.org/wiki/File:Butterfly-description.svg"}]},
-{n:"السرطان",type:"لافقاري",photo:"Carcinus maenas.jpg",note:"السرطان من المفصليات القشرية. لا يمتلك عمودًا فقريًا؛ يحمي جسمه هيكل خارجي صلب، وتظهر في المرجع بعض الأعضاء والخياشيم.",refs:[
-{file:"Crab internal anatomy.jpg",title:"الأعضاء الداخلية للسرطان",credit:"Saxophlute / Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:Crab_internal_anatomy.jpg"},
-{file:"Fiddler crab anatomy-ar.png",title:"مخطط تشريح سرطان عازف الكمان بالعربية",credit:"Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:Fiddler_crab_anatomy-ar.png"}]},
-{n:"الحلزون",type:"لافقاري",photo:"Garden snail.jpg",note:"الحلزون من الرخويات. لا يمتلك عمودًا فقريًا؛ جسمه الرخو محمي غالبًا بصدفة، ويبين الرسم مقطعًا تشريحيًا لأعضائه.",refs:[
-{file:"Scheme snail anatomy-numbers.svg",title:"مقطع تشريحي لأعضاء الحلزون",credit:"Al2 / Wikimedia Commons (CC BY 3.0)",url:"https://commons.wikimedia.org/wiki/File:Scheme_snail_anatomy-numbers.svg"}]},
-{n:"نجمة البحر",type:"لافقاري",photo:"Asterias rubens.jpg",note:"نجمة البحر من شوكيات الجلد. لا تمتلك عمودًا فقريًا؛ ولها صفائح كلسية داخلية وجهاز وعائي مائي، ويعرض المرجع تشريحها الداخلي.",refs:[
-{file:"Asterias rubens, dissection.svg",title:"تشريح نجمة البحر",credit:"Hans Hillewaert (CC BY-SA 3.0)",url:"https://commons.wikimedia.org/wiki/File:Asterias_rubens,_dissection.svg"},
-{file:"Section of a starfish.jpg",title:"مقطع طولي في جسم نجمة البحر",credit:"Katerina Shutko / Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:Section_of_a_starfish.jpg"}]}
+{n:"البقرة",type:"فقاري",photo:"Cow female black white.jpg",note:"البقرة من الثدييات الفقارية. افحص صورة الهيكل العظمي ولاحظ العمود الفقري والقفص الصدري. ويعرض المرجع الآخر تشريح جسم البقرة.",refs:[
+{file:"Bovine skeleton at MAV-USP.jpg",title:"هيكل عظمي حقيقي للبقرة – متحف التشريح البيطري",credit:"Museum of Veterinary Anatomy, FMVZ USP / Wagner Souza e Silva – CC BY-SA 4.0",url:"https://commons.wikimedia.org/wiki/File:Bovine_skeleton_at_MAV-USP.jpg"},
+{file:"Interior of a cow from The Household Physician, 1905 (14147237759).jpg",title:"رسم تشريحي تاريخي للأعضاء الداخلية للبقرة",credit:"The Household Physician (1905) – Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/Category:Anatomy_and_Physiology_of_Animals"}]},
+{n:"الكلب",type:"فقاري",photo:"Golden Retriever.jpg",note:"الكلب من الثدييات الفقارية. يوضح الرسم الهيكل العظمي للكلب مع العمود الفقري والجمجمة والأطراف، ويعرض المرجع الثاني مواضع الأعضاء الداخلية.",refs:[
+{file:"Skeleton of a dog labelled.svg",title:"رسم علمي مُسمّى للهيكل العظمي للكلب",credit:"A. Spielhoff / Przemek Maksim – Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:Skeleton_of_a_dog_labelled.svg"},
+{file:"Interior of a dog from The Household Physician, 1905 (14354095523).jpg",title:"رسم تشريحي تاريخي للأعضاء الداخلية للكلب",credit:"The Household Physician (1905) – Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/Category:Anatomy_and_Physiology_of_Animals"}]},
+{n:"الأفعى",type:"فقاري",photo:"Python molurus bivittatus.jpg",note:"الأفعى من الزواحف الفقارية. لاحظ امتداد العمود الفقري والفقرات والأضلاع على طول الجسم، ثم قارنها بمخطط الأعضاء الداخلية.",refs:[
+{file:"Snake skeleton.jpg",title:"هيكل عظمي لأفعى في متحف التاريخ الطبيعي",credit:"dbking – Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:Snake_skeleton.jpg"},
+{file:"Snake-anatomy.svg",title:"مخطط تشريحي لأعضاء الأفعى الداخلية",credit:"Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:Snake-anatomy.svg"}]},
+{n:"الضفدع",type:"فقاري",photo:"European green frog (Rana esculenta).jpg",note:"الضفدع من البرمائيات الفقارية. يعرض المرجع هيكله العظمي وعظام الأطراف والعمود الفقري، ويعرض المرجع الآخر أعضاءه الداخلية.",refs:[
+{file:"Frog skeleton.jpg",title:"صورة هيكل عظمي للضفدع",credit:"William M. Connolley – Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:Frog_skeleton.jpg"},
+{file:"Frog anatomy tags.PNG",title:"نموذج تشريح الضفدع مع تحديد الأعضاء الداخلية",credit:"Jonathan McIntosh – CC BY 2.0",url:"https://commons.wikimedia.org/wiki/File:Frog_anatomy_tags.PNG"}]},
+{n:"الدودة",type:"لافقاري",photo:"Earthworm.jpg",note:"دودة الأرض لا تمتلك عمودًا فقريًا أو هيكلًا عظميًا. توضح الرسوم جهازها الهضمي والدوري والعصبي وبنية الجسم الداخلية.",refs:[
+{file:"Earthworm Systems.jpg",title:"الأجهزة الداخلية لدودة الأرض: الهضمي والعصبي والدوري",credit:"Chippolito – CC BY-SA 3.0",url:"https://commons.wikimedia.org/wiki/File:Earthworm_Systems.jpg"},
+{file:"Oligochaeta anatomy.svg",title:"مقطع علمي يوضح التركيب الداخلي لجسم الدودة",credit:"Reytan – Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:Oligochaeta_anatomy.svg"}]},
+{n:"الأخطبوط",type:"لافقاري",photo:"Common octopus.jpg",note:"الأخطبوط من الرخويات رأسيات الأرجل. لا يمتلك عمودًا فقريًا ولا عظامًا؛ يوضح المرجع العلمي أجزاء الجسم والجهاز العصبي، ويعرض الملصق التشريحي مظهره الداخلي.",refs:[
+{file:"Main features of the anatomy of Octopus vulgaris in relation to the pallial nerve.webp",title:"رسم علمي لتشريح الأخطبوط وأعصابه",credit:"Wikimedia Commons – scientific anatomy illustration",url:"https://commons.wikimedia.org/wiki/File:Main_features_of_the_anatomy_of_Octopus_vulgaris_in_relation_to_the_pallial_nerve.webp"},
+{file:"Ornate octopus anatomy vintage poster.jpg",title:"لوحة تشريحية تاريخية للأخطبوط",credit:"rawpixel.com – CC BY 4.0",url:"https://commons.wikimedia.org/wiki/File:Ornate_octopus_anatomy_vintage_poster.jpg"}]},
+{n:"الفراشة",type:"لافقاري",photo:"Papilio machaon.jpg",note:"الفراشة حشرة لا فقارية. لا تمتلك عمودًا فقريًا؛ يعرض المرجع تركيب الأعضاء الداخلية للحشرات حرشفية الأجنحة، وهي المجموعة التي تنتمي إليها الفراشات.",refs:[
+{file:"Internal morphology of Lepidoptera.svg",title:"التركيب الداخلي للفراشات والعثّ (حرشفيات الأجنحة)",credit:"Wikimedia Commons – Internal morphology of Lepidoptera",url:"https://commons.wikimedia.org/wiki/File:Internal_morphology_of_Lepidoptera.svg"},
+{file:"Insect anatomy diagram.svg",title:"رسم تشريحي ملوّن لأجزاء جسم الحشرة",credit:"Piotr Jaworski (PioM) – Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:Insect_anatomy_diagram.svg"}]},
+{n:"السرطان",type:"لافقاري",photo:"Carcinus maenas.jpg",note:"السرطان من المفصليات القشرية. لا يمتلك عمودًا فقريًا؛ يغطي جسمه هيكل خارجي صلب، ويعرض المرجعان تشريح السرطان وأعضاءه الداخلية.",refs:[
+{file:"Crabe anatomie.jpg",title:"لوحة تشريحية علمية للسرطان",credit:"Roule Jammes (1898) – Public Domain",url:"https://commons.wikimedia.org/wiki/File:Crabe_anatomie.jpg"},
+{file:"Crab internal anatomy arrows.png",title:"صورة تشريحية حقيقية تكشف الأعضاء الداخلية والخياشيم",credit:"Saxophlute – Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:Crab_internal_anatomy_arrows.png"}]},
+{n:"الحلزون",type:"لافقاري",photo:"Garden snail.jpg",note:"الحلزون من الرخويات. لا يمتلك عمودًا فقريًا؛ يوضح المقطع التشريحي الصدفة والأعضاء الداخلية مثل الكبد والرئة والقلب.",refs:[
+{file:"Scheme snail anatomy-fr.svg",title:"مخطط تشريحي داخلي للحلزون",credit:"Al2 – Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:Scheme_snail_anatomy-fr.svg"},
+{file:"Scheme snail anatomy-numbers.svg",title:"مقطع تشريحي مُرقّم لأعضاء الحلزون",credit:"Al2 – Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:Scheme_snail_anatomy-numbers.svg"}]},
+{n:"نجمة البحر",type:"لافقاري",photo:"Asterias rubens.jpg",note:"نجمة البحر من شوكيات الجلد. لا تمتلك عمودًا فقريًا؛ يوضح الرسم التشريحي أعضاءها الداخلية والصفائح الداعمة والجهاز المائي.",refs:[
+{file:"Asterias rubens, dissection.svg",title:"رسم تشريحي علمي لتشريح نجمة البحر",credit:"Hans Hillewaert – CC BY-SA 3.0",url:"https://commons.wikimedia.org/wiki/File:Asterias_rubens,_dissection.svg"},
+{file:"Section of a starfish.jpg",title:"مقطع طولي حقيقي يوضح التراكيب الداخلية لنجمة البحر",credit:"Katerina Shutko – Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:Section_of_a_starfish.jpg"}]}
 ];
 let current=-1,score=0,done=new Set(),scanned=false;
 const grid=document.getElementById("animalGrid");
