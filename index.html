@@ -2,70 +2,79 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مختبر تصنيف الحيوانات | آية عياصرة</title>
+<title>مختبر تصنيف الحيوانات – آية عياصرة</title>
 <style>
-:root{--navy:#102c43;--teal:#087f83;--mint:#dff6f1;--gold:#ffc66d;--paper:#f2f7fa}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#173348;font-family:Tahoma,Arial,sans-serif}
-header{background:linear-gradient(120deg,#102c43,#087f83);color:white;text-align:center;padding:22px 14px}header h1{font-size:clamp(22px,4vw,32px);margin:4px}header p{margin:7px}
-main{max-width:1120px;margin:auto;padding:16px}.intro,.panel,.info{background:white;border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 5px 18px #12354a12;line-height:1.9}
-.intro{border-right:5px solid var(--gold)}h2{margin:5px 0 13px}.animal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
-.animal{border:2px solid #d8e5eb;background:white;border-radius:15px;padding:10px 6px;cursor:pointer;color:#18384d;font:inherit}.animal .pic{display:block;font-size:40px}.animal.active{border-color:var(--teal);background:#e6f7f5;box-shadow:0 0 0 2px #087f8320}
-.stage{position:relative;max-width:720px;margin:14px auto 8px;background:radial-gradient(ellipse,#38566a,#0b1c2b 75%);border-radius:20px;min-height:340px;display:grid;place-items:center;overflow:hidden;border:1px solid #426174}
-.stage svg{width:min(95%,620px);height:330px;display:block}.animal-art{fill:#a9c2cb;stroke:#e4f5f7;stroke-width:3;stroke-linejoin:round;filter:drop-shadow(0 5px 9px #0008)}.photo-art{opacity:1;transition:opacity .5s}.scanned .photo-art{opacity:.42;filter:grayscale(1) brightness(1.35)}
-.detail-art{opacity:0;transition:opacity .5s}.scanned .detail-art{opacity:1}.scanned .animal-art{opacity:.18;filter:grayscale(1) brightness(1.6)}
-.bone{fill:none;stroke:#f1f7ff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px #dff7ff)}.organ{fill:#ffb26b;stroke:#ffe0ae;stroke-width:2}.inner{fill:none;stroke:#7af0df;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.exo{fill:none;stroke:#ffc66d;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.label-line{stroke:#fff;stroke-width:1.5;stroke-dasharray:4 4}.scanbeam{position:absolute;top:-8px;left:0;width:100%;height:4px;background:#8affed;box-shadow:0 0 18px 6px #45e7d4;display:none}.scanned .scanbeam{display:block;animation:scan 2.4s linear infinite}@keyframes scan{to{top:100%}}
-.toolbar{text-align:center}.toolbar button,.answer button,.reset{border:0;border-radius:11px;padding:11px 17px;margin:5px;background:var(--teal);color:white;font:inherit;cursor:pointer}.toolbar .alt,.reset{background:#506879}.answer{display:none;background:#eff7fa;border-radius:14px;padding:14px;margin:13px auto;max-width:600px;text-align:center}.answer button{min-width:130px;background:#245e91}
-#description{min-height:48px;text-align:center;color:#d7eaf2;font-size:15px;padding:0 12px}.legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;color:#eaf8fa;font-size:13px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:5px;background:#f1f7ff}.dot.orange{background:#ffb26b}.dot.teal{background:#7af0df}
-.stats{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;font-weight:bold;color:#087f83}.feedback{text-align:center;font-weight:bold;min-height:28px;margin:8px}
-.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.info-grid div{background:#f2f8fa;padding:12px;border-radius:12px}
-footer{text-align:center;padding:15px;color:#617785;font-size:13px}
-@media(max-width:540px){.stage{min-height:270px}.stage svg{height:265px}.animal-grid{grid-template-columns:repeat(3,1fr)}.animal .pic{font-size:34px}}
-</style>
-</head>
+:root{--navy:#102a43;--teal:#087f83;--gold:#ffc66d}*{box-sizing:border-box}
+body{margin:0;background:#edf3f6;color:#173348;font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102a43,#087f83);color:white;text-align:center;padding:24px 12px}
+header h1{margin:4px;font-size:clamp(22px,4vw,32px)}main{max-width:1100px;margin:auto;padding:14px}
+.panel{background:white;border-radius:18px;padding:16px;margin:13px 0;box-shadow:0 5px 20px #12354a12;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.animal{border:2px solid #d9e5eb;border-radius:14px;background:#fff;padding:7px;cursor:pointer;font:inherit;color:#173348}
+.animal img{width:100%;height:95px;object-fit:cover;border-radius:9px;display:block;background:#e5edf1}.animal.active{border-color:var(--teal);background:#e5f6f3}
+.stage{position:relative;max-width:760px;height:390px;margin:12px auto;background:#102638;border-radius:18px;overflow:hidden;display:grid;place-items:center}
+#mainPhoto{width:100%;height:100%;object-fit:contain;display:block;transition:filter .4s}
+#overlay{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s;pointer-events:none}
+.stage.scanned #overlay{opacity:1}.stage.scanned #mainPhoto{filter:brightness(.48) grayscale(.7)}
+.scanline{position:absolute;left:0;right:0;top:-5px;height:4px;background:#7dffeb;box-shadow:0 0 18px 5px #7dffeb;display:none}
+.stage.scanned .scanline{display:block;animation:sweep 2s linear infinite}@keyframes sweep{to{top:100%}}
+.toolbar{text-align:center}.toolbar button,.answer button,.reset{border:0;border-radius:10px;padding:11px 18px;margin:5px;background:var(--teal);color:white;font:inherit;cursor:pointer}.toolbar .secondary,.reset{background:#506879}
+#desc{text-align:center;min-height:48px;color:#d8edf3}.answer{display:none;text-align:center;background:#edf6f8;padding:14px;border-radius:12px;max-width:600px;margin:12px auto}.answer button{background:#245e91;min-width:120px}
+.feedback{text-align:center;min-height:28px;font-weight:bold}.stats{text-align:center;color:#087f83;font-weight:bold}
+.note{background:#f2f7f9;border-radius:12px;padding:12px;margin-top:12px}
+footer{text-align:center;color:#607582;padding:18px;font-size:13px}
+@media(max-width:560px){.stage{height:300px}.animal img{height:75px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
 <body>
-<header><h1>🔬 مختبر تصنيف الحيوانات</h1><p>رحلة داخل أجسام الحيوانات – الصف الخامس الأساسي</p><p>إعداد المعلمة الطالبة: آية عزالدين عياصرة</p></header>
+<header><h1>🔬 مختبر تصنيف الحيوانات</h1><div>رحلة داخل أجسام الحيوانات – الصف الخامس الأساسي</div><div>إعداد المعلمة الطالبة: آية عزالدين عياصرة</div></header>
 <main>
-<section class="intro"><b>مهمة العالم الصغير:</b> اختر حيوانًا من البطاقات، لاحظ صورته التوضيحية، ثم شغّل الماسح التشريحي. تتبّع ما يظهر داخل الجسم، واستنتج هل يمتلك الحيوان عمودًا فقريًا أم لا، ثم اختر تصنيفه.</section>
-<section class="panel"><h2>🐾 اختر حيوانًا للفحص</h2><div class="animal-grid" id="animalGrid"></div></section>
+<section class="panel"><b>مهمة العالم الصغير:</b> اختر حيوانًا من الصور الفوتوغرافية، افحصه بالماسح التعليمي، ثم استنتج هل يمتلك عمودًا فقريًا.</section>
+<section class="panel"><h2>🐾 اختر حيوانًا للفحص</h2><div class="grid" id="animalGrid"></div></section>
 <section class="panel">
-<h2 id="selectedName" style="text-align:center">اختر حيوانًا لبدء الفحص</h2>
-<div class="stage" id="stage"><div class="scanbeam"></div><svg id="animalSvg" viewBox="0 0 640 340" role="img" aria-label="رسم توضيحي للحيوان وطبقاته التشريحية">
-<text x="320" y="180" fill="#e8f6fa" text-anchor="middle" font-size="28">اختر حيوانًا من البطاقات</text></svg></div>
-<div class="legend"><span><i class="dot"></i> الهيكل أو الأجزاء الداعمة</span><span><i class="dot orange"></i> أعضاء داخلية توضيحية</span><span><i class="dot teal"></i> تراكيب داخلية أخرى</span></div>
-<div class="toolbar"><button onclick="scan()">🔬 تشغيل الأشعة التعليمية</button><button class="alt" onclick="showNormal()">عرض الصورة الطبيعية</button></div>
-<p id="description">ستظهر ملاحظات الفحص هنا.</p>
-<div class="answer" id="answerBox"><b>استنتج من الفحص: هل الحيوان فقاري أم لافقاري؟</b><br><button onclick="check('فقاري')">فقاري</button><button onclick="check('لافقاري')">لافقاري</button></div>
-<div class="feedback" id="feedback" aria-live="polite"></div>
-<div class="stats"><span>⭐ النقاط: <b id="score">0</b> / 10</span><span>التصنيفات الصحيحة: <b id="done">0</b> / 10</span></div>
+<h2 id="animalName" style="text-align:center">اختر حيوانًا من البطاقات</h2>
+<div class="stage" id="stage"><img id="mainPhoto" alt="صورة الحيوان المختار"><svg id="overlay" viewBox="0 0 760 390" preserveAspectRatio="none" aria-label="طبقة تشريحية تعليمية"><g id="anatomy"></g></svg><div class="scanline"></div></div>
+<div class="toolbar"><button onclick="scan()">🔬 تشغيل الماسح التشريحي</button><button class="secondary" onclick="normalView()">عرض الصورة الطبيعية</button></div>
+<p id="desc">ستظهر ملاحظات الفحص هنا.</p>
+<div class="answer" id="answer"><b>استنتج: هل الحيوان فقاري أم لافقاري؟</b><br><button onclick="check('فقاري')">فقاري</button><button onclick="check('لافقاري')">لافقاري</button></div>
+<div class="feedback" id="feedback"></div>
+<div class="stats">⭐ النقاط: <span id="score">0</span> / 10　|　التصنيفات الصحيحة: <span id="done">0</span> / 10</div>
 <div style="text-align:center"><button class="reset" onclick="resetAll()">إعادة المحاولة</button></div>
-</section>
-<section class="info"><h2>🧠 تذكّر قبل التصنيف</h2><div class="info-grid">
-<div><b>الفقاريات</b><br>حيوانات تمتلك عمودًا فقريًا ضمن هيكلها الداخلي، مثل البقرة والكلب والأفعى والضفدع.</div>
-<div><b>اللافقاريات</b><br>حيوانات لا تمتلك عمودًا فقريًا. وقد تمتلك وسائل دعم أخرى، مثل الهيكل الخارجي أو الصدفة أو الصفائح الكلسية.</div>
-<div><b>معلومة علمية مهمة</b><br>عدم وجود عمود فقري لا يعني عدم وجود أي تركيب داعم؛ فبعض اللافقاريات لها هياكل خارجية أو تراكيب داخلية داعمة.</div>
-</div></section>
-</main>
-<footer>محاكاة تعليمية مبسطة – الرسومات تخطيطية للتعلّم وليست صور أشعة طبية حقيقية.</footer>
+<div class="note">تنبيه علمي: الطبقة التي تظهر عند الفحص رسم توضيحي تعليمي فوق الصورة، وليست أشعة طبية حقيقية. الفقاريات لها عمود فقري، أما اللافقاريات فلا تمتلك عمودًا فقريًا، وقد تمتلك وسائل دعم أخرى.</div>
+</section></main>
+<footer>مختبر تعليمي تفاعلي – إعداد المعلمة الطالبة آية عزالدين عياصرة</footer>
 <script>
 const animals=[
-{n:"البقرة",e:"🐄",type:"فقاري",note:"يظهر العمود الفقري والقفص الصدري ضمن الهيكل العظمي الداخلي.",art:'<path class="animal-art" d="M175 105 Q210 65 365 85 L430 110 L455 170 L420 205 L210 205 L175 175Z"/><path class="animal-art" d="M420 108 L470 95 L490 130 L455 155Z M205 190 L205 275 L230 275 L240 195 M375 190 L380 275 L405 275 L410 190"/><path class="animal-art" d="M175 110 Q135 75 145 48 L165 80 L185 92 M470 105 L500 75 L515 110"/>',inside:'<path class="bone" d="M205 135 Q250 125 290 132 T380 132 T430 145"/><path class="bone" d="M250 132 Q230 155 250 178 M285 132 Q265 155 285 180 M320 132 Q300 155 320 180 M355 133 Q335 155 355 180 M390 136 Q370 158 390 178"/><ellipse class="organ" cx="320" cy="153" rx="33" ry="22"/><path class="inner" d="M300 155 Q315 175 340 158"/>',kind:"vertebrate"},
-{n:"الكلب",e:"🐕",type:"فقاري",note:"يظهر العمود الفقري والجمجمة والقفص الصدري ضمن الهيكل الداخلي.",art:'<path class="animal-art" d="M185 125 Q235 85 355 105 L420 130 L440 175 L400 200 L225 195 L185 165Z"/><path class="animal-art" d="M410 122 L455 100 L490 120 L475 155 L435 160Z M225 185 L220 270 L245 270 L260 190 M370 190 L380 270 L405 270 L405 185"/><path class="animal-art" d="M190 130 Q140 105 150 65 Q170 105 205 112 M470 112 L500 95 L505 120"/>',inside:'<path class="bone" d="M215 145 L260 140 L300 145 L345 143 L390 150 L435 150"/><path class="bone" d="M270 143 Q250 160 270 185 M300 145 Q280 164 300 187 M330 145 Q310 164 330 187 M360 146 Q340 165 360 185"/><ellipse class="organ" cx="335" cy="160" rx="30" ry="19"/>',kind:"vertebrate"},
-{n:"الأفعى",e:"🐍",type:"فقاري",note:"يظهر عمود فقري طويل مكوّن من فقرات متتابعة على امتداد الجسم.",art:'<path class="animal-art" d="M130 220 Q180 70 300 115 Q430 165 500 85 Q540 40 565 70 Q590 110 535 145 Q440 220 315 155 Q220 105 170 240 Q145 280 120 255Z"/>',inside:'<path class="bone" d="M130 220 Q180 70 300 115 Q430 165 500 85 Q540 40 565 70"/>'+Array.from({length:18},(_,i)=>'<circle class="bone" cx="'+(150+i*22)+'" cy="'+(205-Math.sin(i/3)*80)+'" r="5"/>').join('')+'<path class="organ" d="M230 145 Q260 125 285 140 L300 155 L265 165Z"/>',kind:"vertebrate"},
-{n:"الضفدع",e:"🐸",type:"فقاري",note:"يظهر العمود الفقري وعظام الأطراف ضمن الهيكل العظمي الداخلي.",art:'<ellipse class="animal-art" cx="320" cy="170" rx="100" ry="75"/><circle class="animal-art" cx="250" cy="105" r="35"/><circle class="animal-art" cx="390" cy="105" r="35"/><path class="animal-art" d="M245 210 L175 270 L205 280 L285 215 M390 210 L465 270 L435 280 L355 215 M255 120 L235 65 M385 120 L405 65"/>',inside:'<path class="bone" d="M320 115 L320 205 M320 145 L270 125 M320 145 L370 125 M320 190 L260 235 M320 190 L380 235"/><ellipse class="organ" cx="320" cy="165" rx="25" ry="33"/>',kind:"vertebrate"},
-{n:"الدودة",e:"🪱",type:"لافقاري",note:"لا تمتلك الدودة عمودًا فقريًا أو هيكلًا عظميًا داخليًا؛ جسمها لين وتوجد داخله أعضاء.",art:'<path class="animal-art" d="M90 205 Q125 85 220 145 Q300 205 370 130 Q450 45 550 135 Q590 175 535 220 Q465 270 390 210 Q300 145 230 220 Q140 300 90 205Z"/>',inside:'<path class="inner" d="M100 205 Q145 120 220 160 Q300 215 375 145 Q455 75 540 145"/><path class="organ" d="M260 165 Q300 145 340 170 Q315 195 280 185Z"/>',kind:"worm"},
-{n:"الأخطبوط",e:"🐙",type:"لافقاري",note:"لا يمتلك الأخطبوط عمودًا فقريًا. عند الفحص تظهر مواضع توضيحية للدماغ والقلب والخياشيم والأعضاء الداخلية؛ وهي طبقة تعليمية مبسطة فوق صورة حقيقية وليست أشعة طبية.",art:'<image class="photo-art" href="https://commons.wikimedia.org/wiki/Special:FilePath/Common_octopus.jpg" x="45" y="8" width="550" height="324" preserveAspectRatio="xMidYMid meet"/>'',inside:'<ellipse class="organ" cx="320" cy="120" rx="28" ry="35"/><path class="inner" d="M290 150 Q320 175 350 150 M300 110 Q320 90 340 110"/><circle class="organ" cx="300" cy="80" r="7"/><circle class="organ" cx="340" cy="80" r="7"/>',kind:"octopus"},
-{n:"الفراشة",e:"🦋",type:"لافقاري",note:"لا تمتلك عمودًا فقريًا؛ يحمي جسمها هيكل خارجي صلب، وتظهر أجنحتها على جانبي الجسم.",art:'<path class="animal-art" d="M310 145 Q220 25 115 75 Q75 150 285 190Z"/><path class="animal-art" d="M330 145 Q420 25 525 75 Q565 150 355 190Z"/><path class="animal-art" d="M310 165 Q230 190 190 280 Q285 290 320 190Z"/><path class="animal-art" d="M330 165 Q410 190 450 280 Q355 290 320 190Z"/><ellipse class="animal-art" cx="320" cy="155" rx="13" ry="75"/>',inside:'<path class="exo" d="M320 85 L320 220 M300 110 Q265 80 240 95 M340 110 Q375 80 400 95 M300 150 Q270 170 245 185 M340 150 Q370 170 395 185"/><circle class="organ" cx="320" cy="135" r="12"/>',kind:"butterfly"},
-{n:"السرطان",e:"🦀",type:"لافقاري",note:"لا يمتلك عمودًا فقريًا؛ يغطي جسمه هيكل خارجي صلب، وتوجد تحته أعضاء داخلية.",art:'<path class="animal-art" d="M225 125 Q320 55 415 125 L395 205 Q320 245 245 205Z"/><path class="animal-art" d="M230 145 L145 95 L125 120 L210 180 M410 145 L495 95 L515 120 L430 180 M250 190 L175 255 L195 270 L285 210 M390 190 L465 255 L445 270 L355 210 M280 205 L250 280 L275 285 L310 215 M360 205 L390 280 L365 285 L330 215"/>',inside:'<path class="exo" d="M225 125 Q320 55 415 125 L395 205 Q320 245 245 205Z"/><ellipse class="organ" cx="320" cy="155" rx="48" ry="35"/><path class="inner" d="M280 155 Q320 120 360 155 M290 175 Q320 195 350 175"/>',kind:"crab"},
-{n:"الحلزون",e:"🐌",type:"لافقاري",note:"لا يمتلك عمودًا فقريًا؛ جسمه الرخو محمي بصدفة خارجية.",art:'<path class="animal-art" d="M90 235 Q115 175 220 185 Q300 195 420 210 Q500 220 545 245 L530 275 L100 275Z"/><path class="animal-art" d="M190 195 Q150 95 240 65 Q335 25 390 110 Q430 175 350 210Z"/><path class="animal-art" d="M110 220 L105 145 L125 115 L140 155 M155 205 L165 135 L185 115"/>',inside:'<path class="exo" d="M190 195 Q150 95 240 65 Q335 25 390 110 Q430 175 350 210Z"/><path class="inner" d="M260 170 Q300 125 350 160"/><ellipse class="organ" cx="300" cy="175" rx="30" ry="18"/>',kind:"snail"},
-{n:"نجمة البحر",e:"⭐",type:"لافقاري",note:"لا تمتلك عمودًا فقريًا؛ يحتوي جسمها على صفائح كلسية داخلية صغيرة داعمة.",art:'<path class="animal-art" d="M320 35 L370 135 L485 115 L405 200 L440 305 L320 245 L200 305 L235 200 L155 115 L270 135Z"/>',inside:'<path class="inner" d="M320 60 L320 240 M180 125 L300 155 M460 125 L340 155 M220 285 L300 190 M420 285 L340 190"/><circle class="organ" cx="320" cy="170" r="25"/>',kind:"star"}
+{n:"البقرة",type:"فقاري",file:"Cow female black white.jpg",note:"يظهر العمود الفقري والقفص الصدري ضمن الهيكل الداخلي.",kind:"spine"},
+{n:"الكلب",type:"فقاري",file:"Golden Retriever.jpg",note:"يظهر العمود الفقري والقفص الصدري والجمجمة.",kind:"spine"},
+{n:"الأفعى",type:"فقاري",file:"Python molurus bivittatus.jpg",note:"يظهر العمود الفقري الطويل المكوّن من فقرات متتابعة.",kind:"snake"},
+{n:"الضفدع",type:"فقاري",file:"European green frog (Rana esculenta).jpg",note:"يظهر العمود الفقري وعظام الأطراف ضمن الهيكل الداخلي.",kind:"spine"},
+{n:"الدودة",type:"لافقاري",file:"Earthworm.jpg",note:"الدودة لا تمتلك عمودًا فقريًا؛ جسمها لين وتوجد داخله أعضاء وأوعية داخلية.",kind:"worm"},
+{n:"الأخطبوط",type:"لافقاري",file:"Common octopus.jpg",note:"لا يمتلك الأخطبوط عمودًا فقريًا. يوضح الرسم مواضع الدماغ والخياشيم والأعضاء الداخلية.",kind:"octopus"},
+{n:"الفراشة",type:"لافقاري",file:"Papilio machaon.jpg",note:"لا تمتلك عمودًا فقريًا؛ يحمي جسمها هيكل خارجي من الكيتين.",kind:"insect"},
+{n:"السرطان",type:"لافقاري",file:"Carcinus maenas.jpg",note:"لا يمتلك عمودًا فقريًا؛ يغطي جسمه هيكل خارجي صلب.",kind:"crab"},
+{n:"الحلزون",type:"لافقاري",file:"Garden snail.jpg",note:"لا يمتلك عمودًا فقريًا؛ جسمه الرخو محمي بصدفة خارجية.",kind:"snail"},
+{n:"نجمة البحر",type:"لافقاري",file:"Asterias rubens.jpg",note:"لا تمتلك عمودًا فقريًا؛ لديها صفائح كلسية داخلية داعمة.",kind:"star"}
 ];
-let current=-1,points=0,finished=new Set(),scanned=false;
+const photo=(a)=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(a.file)+"?width=900";
+let current=-1,score=0,done=new Set(),scanned=false;
 const grid=document.getElementById("animalGrid");
-animals.forEach((a,i)=>{const b=document.createElement("button");b.className="animal";b.innerHTML='<span class="pic">'+a.e+'</span>'+a.n;b.onclick=()=>selectAnimal(i);grid.appendChild(b)});
-function selectAnimal(i){current=i;scanned=false;document.querySelectorAll(".animal").forEach((b,j)=>b.classList.toggle("active",j===i));document.getElementById("selectedName").textContent="الحيوان المختار: "+animals[i].n;document.getElementById("stage").classList.remove("scanned");document.getElementById("answerBox").style.display="none";document.getElementById("feedback").textContent="";document.getElementById("description").textContent="لاحظ شكل الحيوان الخارجي، ثم شغّل الأشعة التعليمية.";drawAnimal(false)}
-function drawAnimal(show){const a=animals[current];document.getElementById("animalSvg").innerHTML='<g>'+a.art+'</g><g class="detail-art">'+a.inside+'</g>'}
-function scan(){if(current<0){alert("اختر حيوانًا أولًا.");return}scanned=true;drawAnimal(true);document.getElementById("stage").classList.add("scanned");document.getElementById("description").textContent=animals[current].note+" (رسم تشريحي تعليمي تخطيطي، وليس صورة أشعة حقيقية).";document.getElementById("answerBox").style.display="block";document.getElementById("feedback").textContent=""}
-function showNormal(){if(current<0)return;scanned=false;document.getElementById("stage").classList.remove("scanned");document.getElementById("answerBox").style.display="none";document.getElementById("description").textContent="الصورة التوضيحية الخارجية للحيوان قبل الفحص.";document.getElementById("feedback").textContent=""}
-function check(choice){if(current<0||!scanned)return;const a=animals[current],f=document.getElementById("feedback");if(finished.has(current)){f.textContent="لقد صنّفت هذا الحيوان سابقًا. اختر حيوانًا آخر.";return}if(choice===a.type){finished.add(current);points++;document.getElementById("score").textContent=points;document.getElementById("done").textContent=finished.size;f.style.color="#087f55";f.textContent="إجابة صحيحة! أحسنت الاستدلال ⭐";if(finished.size===animals.length)f.textContent="🎉 ممتاز! أنهيت فحص وتصنيف جميع الحيوانات."}else{f.style.color="#b64b35";f.textContent="ليست الإجابة الصحيحة. راجع الفحص: هل يظهر عمود فقري؟ حاول مرة أخرى."}}
-function resetAll(){current=-1;points=0;finished.clear();scanned=false;document.getElementById("score").textContent="0";document.getElementById("done").textContent="0";document.getElementById("selectedName").textContent="اختر حيوانًا لبدء الفحص";document.getElementById("animalSvg").innerHTML='<text x="320" y="180" fill="#e8f6fa" text-anchor="middle" font-size="28">اختر حيوانًا من البطاقات</text>';document.getElementById("stage").classList.remove("scanned");document.getElementById("answerBox").style.display="none";document.getElementById("description").textContent="ستظهر ملاحظات الفحص هنا.";document.getElementById("feedback").textContent="";document.querySelectorAll(".animal").forEach(b=>b.classList.remove("active"))}
+animals.forEach((a,i)=>{const b=document.createElement("button");b.className="animal";b.innerHTML='<img loading="lazy" src="'+photo(a)+'" alt="'+a.n+'"><span>'+a.n+'</span>';b.onclick=()=>select(i);grid.appendChild(b)});
+function select(i){current=i;scanned=false;document.querySelectorAll(".animal").forEach((b,j)=>b.classList.toggle("active",i===j));const a=animals[i];document.getElementById("animalName").textContent="الحيوان المختار: "+a.n;const im=document.getElementById("mainPhoto");im.src=photo(a);im.alt="صورة فوتوغرافية لـ"+a.n;im.onerror=()=>{im.alt="تعذر تحميل الصورة الخارجية لهذا الحيوان";im.src="https://placehold.co/760x390/18384d/ffffff?text="+encodeURIComponent(a.n)};document.getElementById("stage").classList.remove("scanned");document.getElementById("answer").style.display="none";document.getElementById("feedback").textContent="";document.getElementById("desc").textContent="لاحظ الصورة الطبيعية، ثم شغّل الماسح التشريحي.";document.getElementById("anatomy").innerHTML="";}
+function scan(){if(current<0){alert("اختر حيوانًا أولًا.");return}scanned=true;document.getElementById("stage").classList.add("scanned");document.getElementById("anatomy").innerHTML=anatomy(animals[current].kind);document.getElementById("desc").textContent=animals[current].note+" (طبقة توضيحية وليست صورة أشعة حقيقية).";document.getElementById("answer").style.display="block";document.getElementById("feedback").textContent="";}
+function anatomy(kind){
+const bone='<g fill="none" stroke="#f5fbff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"><path d="M245 165 Q330 145 420 165"/><path d="M280 160 Q250 190 285 220 M315 155 Q290 190 320 225 M350 155 Q330 190 355 225 M385 160 Q365 190 390 220"/></g>';
+const organs='<g fill="#ffad69" stroke="#ffe5c3" stroke-width="3"><ellipse cx="360" cy="185" rx="35" ry="25"/><ellipse cx="410" cy="195" rx="22" ry="30"/></g><g fill="none" stroke="#69f0d5" stroke-width="5"><path d="M330 190 Q365 230 405 190"/></g>';
+if(kind==="spine")return bone+organs;
+if(kind==="snake")return '<path d="M115 245 Q210 90 330 165 T650 120" fill="none" stroke="#f5fbff" stroke-width="9" stroke-dasharray="9 6"/>'+organs;
+if(kind==="worm")return '<path d="M100 220 Q220 135 340 200 T650 165" fill="none" stroke="#70ead4" stroke-width="8"/>'+organs;
+if(kind==="octopus")return '<g fill="#ffad69" stroke="#ffe5c3" stroke-width="3"><ellipse cx="380" cy="135" rx="40" ry="48"/><circle cx="365" cy="90" r="9"/><circle cx="395" cy="90" r="9"/><ellipse cx="325" cy="185" rx="17" ry="30"/><ellipse cx="435" cy="185" rx="17" ry="30"/></g><g fill="none" stroke="#70ead4" stroke-width="7" stroke-linecap="round"><path d="M350 175 Q250 245 165 300 M365 180 Q300 275 270 330 M395 180 Q465 260 545 300 M410 175 Q520 220 625 245"/></g>';
+if(kind==="insect")return '<g fill="none" stroke="#ffc66d" stroke-width="8"><path d="M380 115 L380 270 M380 155 L325 115 M380 155 L435 115 M380 205 L330 250 M380 205 L430 250"/></g>'+organs;
+if(kind==="crab")return '<path d="M270 145 Q380 85 490 145 L470 245 Q380 280 290 245Z" fill="none" stroke="#ffc66d" stroke-width="10"/>'+organs;
+if(kind==="snail")return '<path d="M270 120 Q360 75 440 145 Q475 205 390 245" fill="none" stroke="#ffc66d" stroke-width="10"/>'+organs;
+if(kind==="star")return '<g fill="none" stroke="#ffc66d" stroke-width="9" stroke-linecap="round"><path d="M380 180 L380 60 M380 180 L500 135 M380 180 L455 300 M380 180 L305 300 M380 180 L260 135"/></g><circle cx="380" cy="180" r="28" fill="#ffad69"/>';
+return organs;
+}
+function check(choice){if(current<0||!scanned)return;const f=document.getElementById("feedback");if(done.has(current)){f.textContent="صنّفت هذا الحيوان سابقًا. اختر حيوانًا آخر.";return}if(choice===animals[current].type){done.add(current);score++;document.getElementById("score").textContent=score;document.getElementById("done").textContent=done.size;f.style.color="#087f55";f.textContent="إجابة صحيحة! أحسنت الاستدلال ⭐"}else{f.style.color="#b64b35";f.textContent="حاول مرة أخرى: هل يظهر عمود فقري في الفحص؟"}}
+function normalView(){if(current<0)return;scanned=false;document.getElementById("stage").classList.remove("scanned");document.getElementById("answer").style.display="none";document.getElementById("desc").textContent="الصورة الطبيعية للحيوان قبل الفحص.";document.getElementById("feedback").textContent="";}
+function resetAll(){current=-1;score=0;done.clear();scanned=false;document.getElementById("score").textContent="0";document.getElementById("done").textContent="0";document.getElementById("animalName").textContent="اختر حيوانًا من البطاقات";document.getElementById("mainPhoto").removeAttribute("src");document.getElementById("anatomy").innerHTML="";document.getElementById("stage").classList.remove("scanned");document.getElementById("answer").style.display="none";document.getElementById("desc").textContent="ستظهر ملاحظات الفحص هنا.";document.getElementById("feedback").textContent="";document.querySelectorAll(".animal").forEach(b=>b.classList.remove("active"))}
 </script></body></html>
