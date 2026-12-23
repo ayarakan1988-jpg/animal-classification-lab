@@ -1,126 +1,64 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مختبر تصنيف الحيوانات</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر تصنيف الحيوانات – رحلة داخل أجسام الحيوانات</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#eef5fa;color:#20334a;text-align:center}
-header{background:#164e70;color:white;padding:22px 12px}
-h1{margin:5px;font-size:26px}
-header p{margin:8px}
-main{max-width:1000px;margin:auto;padding:18px}
-.instructions,.lab{background:white;padding:18px;border-radius:14px;margin-bottom:18px;line-height:1.9}
-.animals{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.animal{background:white;border:2px solid #d7e4ed;border-radius:14px;padding:12px;cursor:pointer;font-size:17px;color:#20334a}
-.animal.selected{border-color:#1687b5;background:#e0f5ff}
-.animal .emoji{font-size:48px;display:block}
-button{border:0;border-radius:10px;padding:12px 18px;margin:5px;cursor:pointer;font-size:16px;background:#147ca5;color:white}
-button.secondary{background:#52677a}
-.scan{min-height:190px;background:#101c2a;color:white;border-radius:14px;padding:15px;margin:12px auto;display:flex;align-items:center;justify-content:center;flex-direction:column}
-.scan .big{font-size:75px}
-#anatomy{font-size:18px;line-height:2}
-#feedback{font-weight:bold;min-height:30px;margin:12px}
-.score{font-size:19px;font-weight:bold;color:#126b8b}
-@media(max-width:500px){h1{font-size:21px}}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#edf4f8;color:#183247;text-align:center}
+header{background:linear-gradient(120deg,#123c59,#167b83);color:white;padding:22px 12px}h1{margin:5px;font-size:clamp(21px,4vw,30px)}header p{margin:8px}
+main{max-width:1100px;margin:auto;padding:16px}.intro,.lab,.facts{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 5px 18px #173b5012;line-height:1.9}
+.animals{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.animal{border:2px solid #d4e3eb;border-radius:15px;background:#fff;padding:12px;color:#183247;font-size:16px;cursor:pointer}.animal.selected{border-color:#087f8c;background:#e5f7f7}.emoji{display:block;font-size:48px;margin-bottom:5px}
+.viewer{position:relative;max-width:620px;min-height:270px;margin:15px auto;background:radial-gradient(circle at center,#344f62,#0c1c2b 75%);border-radius:18px;overflow:hidden;color:white;display:flex;align-items:center;justify-content:center}
+.specimen{font-size:125px;line-height:1;filter:drop-shadow(0 5px 10px #0008);transition:opacity .3s}.anatomy{position:absolute;width:min(70%,360px);height:80%;opacity:0;transition:opacity .4s;pointer-events:none}.viewer.scanned .specimen{opacity:.23;filter:grayscale(1) brightness(1.8)}.viewer.scanned .anatomy{opacity:1}
+.anatomy path,.anatomy ellipse,.anatomy circle,.anatomy line{fill:none;stroke:#8ff5ed;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px #43d9e5)}.anatomy .soft{stroke:#f4b66a;stroke-width:4}.anatomy .bone{stroke:#e8f4ff;stroke-width:4}
+.scanline{position:absolute;left:0;right:0;top:-5%;height:4px;background:#78fff0;box-shadow:0 0 18px 5px #40e9db;display:none}.scanned .scanline{display:block;animation:sweep 2.2s linear infinite}@keyframes sweep{to{top:105%}}
+.controls button,button.action{border:0;border-radius:11px;padding:12px 18px;margin:5px;cursor:pointer;font-size:16px;background:#087f8c;color:white}.secondary{background:#526a7c!important}.choice{background:#235d91!important}.question{display:none;margin:15px auto;padding:12px;background:#f0f7fa;border-radius:14px}.question button{min-width:125px}
+#feedback{font-weight:bold;min-height:28px;margin:10px}.score{font-weight:bold;color:#087f8c;font-size:18px}.note{font-size:14px;color:#526a7c}
+@media(max-width:500px){.viewer{min-height:235px}.specimen{font-size:100px}}
+</style></head>
 <body>
-<header><h1>🔬 مختبر تصنيف الحيوانات</h1><p>رحلة داخل أجسام الحيوانات – الصف الخامس</p></header>
+<header><h1>🔬 مختبر تصنيف الحيوانات</h1><p>رحلة داخل أجسام الحيوانات – الصف الخامس الأساسي</p><p>إعداد المعلمة الطالبة: آية عزالدين عياصرة</p></header>
 <main>
-<div class="instructions"><strong>مهمة العالم الصغير:</strong> اختر حيوانًا، ثم شغّل الفحص التشريحي التوضيحي، واكتشف هل يمتلك عمودًا فقريًا أم لا. بعد ذلك صنّفه في المجموعة الصحيحة.</div>
-<h2>🐾 اختر حيوانًا للفحص</h2>
-<div class="animals" id="animals"></div>
-<section class="lab">
-<h2 id="animalName">اختر حيوانًا من البطاقات</h2>
-<div class="scan"><div class="big" id="animalEmoji">🔍</div><div id="anatomy">ستظهر هنا نتيجة الفحص</div></div>
-<button onclick="scanAnimal()">🔬 تشغيل الفحص</button>
-<button class="secondary" onclick="normalView()">الصورة الطبيعية</button>
-<div id="question" style="display:none">
-<h3>هل هذا الحيوان فقاري أم لافقاري؟</h3>
-<button onclick="answer('فقاري')">فقاري</button>
-<button onclick="answer('لافقاري')">لافقاري</button>
-</div>
-<div id="feedback"></div>
-<div class="score">النقاط: <span id="score">0</span> / 8</div>
-<p>الحيوانات التي صنفتها: <span id="done">0</span> من 8</p>
-<button class="secondary" onclick="resetGame()">إعادة المحاولة</button>
+<section class="intro"><strong>مهمة العالم الصغير:</strong> اختر حيوانًا، شاهد صورته الطبيعية، ثم شغّل الماسح التشريحي ولاحظ ما يظهر داخل الجسم. استدلّ من وجود العمود الفقري أو غيابه قبل اختيار التصنيف.</section>
+<h2>🐾 اختر حيوانًا للفحص</h2><div class="animals" id="animals"></div>
+<section class="lab"><h2 id="animalName">اختر حيوانًا من البطاقات</h2>
+<div class="viewer" id="viewer"><div class="specimen" id="specimen">🔍</div><svg class="anatomy" id="anatomy" viewBox="0 0 300 260" aria-label="رسم تشريحي توضيحي"></svg><div class="scanline"></div></div>
+<div class="controls"><button onclick="scanAnimal()">🔬 تشغيل الفحص</button><button class="action secondary" onclick="normalView()">الصورة الطبيعية</button></div>
+<p id="anatomyText" class="note">ستظهر هنا ملاحظات الفحص بعد اختيار الحيوان وتشغيل الماسح.</p>
+<div class="question" id="question"><h3>استنتج: هل الحيوان فقاري أم لافقاري؟</h3><button class="choice" onclick="answer('فقاري')">فقاري</button><button class="choice" onclick="answer('لافقاري')">لافقاري</button></div>
+<div id="feedback"></div><div class="score">النقاط: <span id="score">0</span> / <span id="total">11</span></div><p>الحيوانات المصنّفة: <span id="done">0</span> من 11</p><button class="action secondary" onclick="resetGame()">إعادة المحاولة</button>
 </section>
+<section class="facts"><strong>تذكّر:</strong> الفقاريات تمتلك عمودًا فقريًا. أما اللافقاريات فلا تمتلك عمودًا فقريًا، وقد تمتلك تراكيب داعمة أخرى مثل الهيكل الخارجي عند السرطان والفراشة، أو الصدفة عند الحلزون، أو صفائح داخلية عند نجم البحر.</section>
 </main>
 <script>
 const animals=[
-{name:"البقرة",emoji:"🐄",type:"فقاري",detail:"تمتلك هيكلًا عظميًا داخليًا وعمودًا فقريًا يدعم الجسم."},
-{name:"الكلب",emoji:"🐕",type:"فقاري",detail:"يمتلك جمجمة وعمودًا فقريًا وهيكلًا عظميًا داخليًا."},
-{name:"الأفعى",emoji:"🐍",type:"فقاري",detail:"تمتلك عمودًا فقريًا طويلًا مكوّنًا من فقرات عديدة."},
-{name:"الضفدع",emoji:"🐸",type:"فقاري",detail:"يمتلك هيكلًا عظميًا داخليًا وعمودًا فقريًا."},
-{name:"الدودة",emoji:"🪱",type:"لافقاري",detail:"جسمها لين، ولا تمتلك عمودًا فقريًا أو هيكلًا عظميًا داخليًا."},
-{name:"الأخطبوط",emoji:"🐙",type:"لافقاري",detail:"يمتلك جسمًا رخوًا وأعضاء داخلية، ولا يمتلك عمودًا فقريًا."},
-{name:"الفراشة",emoji:"🦋",type:"لافقاري",detail:"تمتلك هيكلًا خارجيًا صلبًا يحمي جسمها، ولا تمتلك عمودًا فقريًا."},
-{name:"نجمة البحر",emoji:"⭐",type:"لافقاري",detail:"تمتلك صفائح كلسية داخلية داعمة، لكنها لا تمتلك عمودًا فقريًا."}
+{name:"البقرة",emoji:"🐄",type:"فقاري",detail:"يظهر العمود الفقري والأضلاع ضمن الهيكل العظمي الداخلي.",kind:"vertebrate"},
+{name:"الكلب",emoji:"🐕",type:"فقاري",detail:"يظهر العمود الفقري والقفص الصدري ضمن الهيكل العظمي الداخلي.",kind:"vertebrate"},
+{name:"الأفعى",emoji:"🐍",type:"فقاري",detail:"يظهر عمود فقري طويل مكوّن من فقرات متتابعة.",kind:"vertebrate"},
+{name:"الضفدع",emoji:"🐸",type:"فقاري",detail:"يظهر العمود الفقري وعظام الأطراف ضمن الهيكل الداخلي.",kind:"vertebrate"},
+{name:"الدودة",emoji:"🪱",type:"لافقاري",detail:"لا يظهر عمود فقري؛ جسمها لين وتوجد داخله أعضاء وأجزاء داخلية مبسطة.",kind:"soft"},
+{name:"الأخطبوط",emoji:"🐙",type:"لافقاري",detail:"لا يظهر عمود فقري؛ جسمه رخو وتظهر أعضاء داخلية توضيحية.",kind:"soft"},
+{name:"الفراشة",emoji:"🦋",type:"لافقاري",detail:"لا تمتلك عمودًا فقريًا؛ يحمي جسمها هيكل خارجي صلب.",kind:"exo"},
+{name:"السرطان",emoji:"🦀",type:"لافقاري",detail:"لا يمتلك عمودًا فقريًا؛ يغطي جسمه هيكل خارجي صلب.",kind:"exo"},
+{name:"الحلزون",emoji:"🐌",type:"لافقاري",detail:"لا يمتلك عمودًا فقريًا؛ له جسم رخو تحميه صدفة خارجية.",kind:"shell"},
+{name:"نجمة البحر",emoji:"⭐",type:"لافقاري",detail:"لا تمتلك عمودًا فقريًا؛ لديها صفائح كلسية داخلية داعمة وليست عمودًا فقريًا.",kind:"star"},
+{name:"العنكبوت",emoji:"🕷️",type:"لافقاري",detail:"لا يمتلك عمودًا فقريًا؛ يغطي جسمه هيكل خارجي.",kind:"exo"}
 ];
-let selected=null,score=0,completed=[];
-const animalsBox=document.getElementById("animals");
-animals.forEach((a,i)=>{
- const b=document.createElement("button");
- b.className="animal";
- b.innerHTML='<span class="emoji">'+a.emoji+'</span>'+a.name;
- b.onclick=()=>selectAnimal(i,b);
- animalsBox.appendChild(b);
-});
-function selectAnimal(i,b){
- selected=i;
- document.querySelectorAll(".animal").forEach(x=>x.classList.remove("selected"));
- b.classList.add("selected");
- const a=animals[i];
- document.getElementById("animalName").textContent=a.name;
- document.getElementById("animalEmoji").textContent=a.emoji;
- document.getElementById("anatomy").textContent="اضغط تشغيل الفحص لاكتشاف تركيب الجسم.";
- document.getElementById("question").style.display="none";
- document.getElementById("feedback").textContent="";
-}
-function scanAnimal(){
- if(selected===null){alert("اختر حيوانًا أولًا");return;}
- const a=animals[selected];
- document.getElementById("animalName").textContent="نتيجة فحص: "+a.name;
- document.getElementById("animalEmoji").textContent="🔬 "+a.emoji;
- document.getElementById("anatomy").textContent=a.detail+" (وصف تشريحي توضيحي، وليس صورة أشعة حقيقية).";
- document.getElementById("question").style.display="block";
- document.getElementById("feedback").textContent="";
-}
-function normalView(){
- if(selected===null)return;
- const a=animals[selected];
- document.getElementById("animalEmoji").textContent=a.emoji;
- document.getElementById("anatomy").textContent="هذه الصورة الرمزية تمثل الحيوان في صورته الطبيعية.";
- document.getElementById("question").style.display="none";
- document.getElementById("feedback").textContent="";
-}
-function answer(choice){
- if(selected===null)return;
- const a=animals[selected],feedback=document.getElementById("feedback");
- if(completed.includes(selected)){feedback.textContent="لقد صنفت هذا الحيوان سابقًا. اختر حيوانًا آخر.";return;}
- if(choice===a.type){
-  score++;completed.push(selected);
-  feedback.textContent="أحسنت! إجابة صحيحة ⭐";feedback.style.color="green";
-  document.getElementById("score").textContent=score;
-  document.getElementById("done").textContent=completed.length;
-  if(completed.length===8)feedback.textContent="🎉 رائع! أكملت تصنيف الحيوانات الثمانية.";
- }else{
-  feedback.textContent="حاول مرة أخرى. فكّر: هل يوجد عمود فقري؟";feedback.style.color="#bd4b35";
- }
-}
-function resetGame(){
- score=0;completed=[];selected=null;
- document.getElementById("score").textContent="0";
- document.getElementById("done").textContent="0";
- document.getElementById("animalName").textContent="اختر حيوانًا من البطاقات";
- document.getElementById("animalEmoji").textContent="🔍";
- document.getElementById("anatomy").textContent="ستظهر هنا نتيجة الفحص";
- document.getElementById("question").style.display="none";
- document.getElementById("feedback").textContent="";
- document.querySelectorAll(".animal").forEach(x=>x.classList.remove("selected"));
-}
-</script>
-</body>
-</html>
+let selected=-1,score=0,completed=[];
+const box=document.getElementById("animals");
+document.getElementById("total").textContent=animals.length;
+document.getElementById("done").parentElement.innerHTML='الحيوانات المصنّفة: <span id="done">0</span> من '+animals.length;
+animals.forEach((a,i)=>{const b=document.createElement("button");b.className="animal";b.innerHTML='<span class="emoji">'+a.emoji+'</span>'+a.name;b.onclick=()=>selectAnimal(i,b);box.appendChild(b)});
+function selectAnimal(i,b){selected=i;document.querySelectorAll(".animal").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");document.getElementById("animalName").textContent=animals[i].name;document.getElementById("specimen").textContent=animals[i].emoji;document.getElementById("viewer").classList.remove("scanned");document.getElementById("anatomyText").textContent="هذه صورة الحيوان الطبيعية. شغّل الفحص لملاحظة تركيبه الداخلي.";document.getElementById("question").style.display="none";document.getElementById("feedback").textContent="";document.getElementById("anatomy").innerHTML=""}
+function drawing(kind){let s='';
+if(kind==="vertebrate"){s='<path class="bone" d="M150 28 Q130 45 150 62 Q130 80 150 98 Q130 116 150 134 Q130 152 150 170 Q130 188 150 206 Q140 222 150 238"/><path d="M150 62 Q95 50 92 86 Q105 103 150 98 M150 98 Q205 85 208 120 Q195 136 150 134 M150 134 Q100 128 98 162 Q112 178 150 170 M150 170 Q200 165 204 198 Q190 211 150 206"/><ellipse class="soft" cx="150" cy="120" rx="25" ry="37"/>'}
+else if(kind==="soft"){s='<ellipse class="soft" cx="150" cy="128" rx="58" ry="83"/><ellipse cx="150" cy="105" rx="24" ry="31"/><path d="M150 137 Q110 150 120 188 M150 137 Q190 150 180 188 M150 137 L150 205"/><circle cx="139" cy="97" r="5"/><circle cx="161" cy="97" r="5"/>'}
+else if(kind==="exo"){s='<path class="bone" d="M150 45 L150 215 M150 90 L95 55 M150 90 L205 55 M150 130 L85 130 M150 130 L215 130 M150 170 L105 215 M150 170 L195 215"/><ellipse class="soft" cx="150" cy="125" rx="38" ry="75"/><path d="M120 85 Q150 70 180 85 M115 125 Q150 110 185 125 M120 165 Q150 150 180 165"/>'}
+else if(kind==="shell"){s='<path class="soft" d="M78 145 Q82 70 155 65 Q220 70 225 145 Q210 205 145 205 Q90 195 78 145Z"/><path d="M150 70 Q140 130 145 203 M150 130 Q195 105 218 145 M145 130 Q105 105 82 145"/><ellipse cx="150" cy="220" rx="60" ry="10"/>'}
+else{s='<path class="soft" d="M150 42 L150 218 M70 130 L230 130 M93 73 L207 187 M207 73 L93 187"/><circle cx="150" cy="130" r="36"/><circle cx="150" cy="130" r="12"/>'}
+return s}
+function scanAnimal(){if(selected<0){alert("اختر حيوانًا أولًا.");return}let a=animals[selected];document.getElementById("viewer").classList.add("scanned");document.getElementById("anatomy").innerHTML=drawing(a.kind);document.getElementById("animalName").textContent="نتيجة الفحص: "+a.name;document.getElementById("anatomyText").textContent=a.detail+" — رسم تعليمي تخطيطي وليس صورة أشعة طبية حقيقية.";document.getElementById("question").style.display="block";document.getElementById("feedback").textContent=""}
+function normalView(){if(selected<0)return;document.getElementById("viewer").classList.remove("scanned");document.getElementById("anatomyText").textContent="الصورة الطبيعية للحيوان قبل الفحص.";document.getElementById("question").style.display="none";document.getElementById("feedback").textContent=""}
+function answer(choice){if(selected<0)return;let a=animals[selected],f=document.getElementById("feedback");if(completed.includes(selected)){f.textContent="سبق أن صنّفت هذا الحيوان. اختر حيوانًا آخر.";return}if(choice===a.type){score++;completed.push(selected);f.textContent="أحسنت! استدلال صحيح ⭐";f.style.color="#087f55";document.getElementById("score").textContent=score;document.getElementById("done").textContent=completed.length;if(completed.length===animals.length)f.textContent="🎉 رائع! أكملت فحص وتصنيف جميع الحيوانات."}else{f.textContent="حاول مرة أخرى: هل يظهر عمود فقري في الفحص؟";f.style.color="#bd4b35"}}
+function resetGame(){score=0;completed=[];selected=-1;document.getElementById("score").textContent="0";document.getElementById("done").textContent="0";document.getElementById("animalName").textContent="اختر حيوانًا من البطاقات";document.getElementById("specimen").textContent="🔍";document.getElementById("viewer").classList.remove("scanned");document.getElementById("anatomy").innerHTML="";document.getElementById("anatomyText").textContent="ستظهر هنا ملاحظات الفحص بعد اختيار الحيوان وتشغيل الماسح.";document.getElementById("question").style.display="none";document.getElementById("feedback").textContent="";document.querySelectorAll(".animal").forEach(x=>x.classList.remove("selected"))}
+</script></body></html>
